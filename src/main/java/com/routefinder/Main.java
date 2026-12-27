@@ -1,10 +1,21 @@
 package com.routefinder;
 import com.routefinder.graph.Node;
+import com.routefinder.graph.Way;
+
+import java.util.List;
+import java.util.Map;
 
 public class Main {
     public static void main(String[] args){
         Node ok=new Node(1L, 12.9165, 79.1325);
-        System.out.println(ok.getLatitude());
+        System.out.println(ok.latitude());
 
+        Way oneWay = new Way(1L, List.of(1L, 2L), Map.of("oneway", "yes"));
+        Way twoWay = new Way(2L, List.of(1L, 2L), Map.of("oneway", "no"));
+        Way noTag  = new Way(3L, List.of(1L, 2L), Map.of());
+
+        System.out.println(oneWay.isOneWay());
+        System.out.println(twoWay.isOneWay());
+        System.out.println(noTag.isOneWay());
     }
 }
