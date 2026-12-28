@@ -22,7 +22,11 @@ public class Main {
         Graph graph = new Graph();
         graph.addNode(new Node(1L, 12.9165, 79.1325));
         graph.addNode(new Node(2L, 12.9200, 79.1350));
+        Way road = new Way(10L, List.of(1L, 2L), Map.of("oneway", "yes"));
 
+        for (long nodeId : road.nodeIds()) {
+            System.out.println(graph.getNode(nodeId));
+        }
         System.out.println(graph.nodeCount());             // 2
         System.out.println(graph.getNode(2L).latitude());  // 12.92
         graph.addNode(new Node(1L, 12.0, 79.0));           // should throw
