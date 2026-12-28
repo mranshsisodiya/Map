@@ -1,0 +1,4 @@
+[out:json][timeout:25];
+way["highway"](12.915,79.130,12.920,79.135);
+(._;>;);
+out body;
