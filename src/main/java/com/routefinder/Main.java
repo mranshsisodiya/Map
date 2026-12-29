@@ -2,6 +2,8 @@ package com.routefinder;
 import com.routefinder.graph.Graph;
 import com.routefinder.graph.Node;
 import com.routefinder.graph.Way;
+import com.routefinder.osm.OsmData;
+import com.routefinder.osm.OsmParser;
 import com.routefinder.osm.OsmReader;
 
 import java.nio.file.Path;
@@ -10,7 +12,7 @@ import java.util.Map;
 
 public class Main {
     public static void main(String[] args){
-
+        
         Node ok=new Node(1L, 12.9165, 79.1325);
         System.out.println(ok.latitude());
 
@@ -37,6 +39,12 @@ public class Main {
         OsmReader reader=new OsmReader();
         String text=reader.read(Path.of("data/vellore.json"));
         System.out.println(text.length());
+
+
+        OsmData data = new OsmParser().parse(text);
+        System.out.println("Nodes: " + data.nodes().size());
+        System.out.println("Ways: " + data.ways().size());
+
 
 
 
