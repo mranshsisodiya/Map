@@ -1,4 +1,3 @@
 package com.routefinder.graph;
 
-public class Edge {
-}
+public record Edge(long from, long to){}

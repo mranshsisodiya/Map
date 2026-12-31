@@ -12,21 +12,34 @@ import java.util.Map;
 
 public class Main {
     public static void main(String[] args){
+        
+        // 1. Two-way road: Node 1 <-> Node 2 <-> Node 3
+        Graph twoWayGraph = new Graph();
+        twoWayGraph.addNode(new Node(1L, 0.0, 0.0)); // Adjust if your Node fields differ
+        twoWayGraph.addNode(new Node(2L, 0.0, 1.0));
+        twoWayGraph.addNode(new Node(3L, 0.0, 2.0));
 
-        String text = new OsmReader().read(Path.of("data/vellore.json"));
-        OsmData data = new OsmParser().parse(text);
+        Way twoWayRoad = new Way(100L, List.of(1L, 2L, 3L), Map.of());
+        twoWayGraph.addWay(twoWayRoad);
 
-        Graph graph = new Graph();
-        for (Node node : data.nodes()) {
-            graph.addNode(node);
-        }
-        for (Way way : data.ways()) {
-            graph.addWay(way);
-        }
+        System.out.println("=== Two-Way Road ===");
+        System.out.println("Node 2 neighbours (" + twoWayGraph.neighbours(2L).size() + "): " + twoWayGraph.neighbours(2L));
+        // Expected: 2 neighbours -> [Edge[from=2, to=1], Edge[from=2, to=3]]
 
-        System.out.println("Nodes: " + graph.nodeCount());
-        System.out.println("Ways: " + graph.wayCount());
-        System.out.println("One-way: " + graph.oneWayCount());
+        // 2. One-way road: Node 1 -> Node 2 -> Node 3
+        Graph oneWayGraph = new Graph();
+        oneWayGraph.addNode(new Node(1L, 0.0, 0.0));
+        oneWayGraph.addNode(new Node(2L, 0.0, 1.0));
+        oneWayGraph.addNode(new Node(3L, 0.0, 2.0));
+
+        Way oneWayRoad = new Way(101L, List.of(1L, 2L, 3L), Map.of("oneway", "yes"));
+        oneWayGraph.addWay(oneWayRoad);
+
+        System.out.println("\n=== One-Way Road ===");
+        System.out.println("Node 2 neighbours (" + oneWayGraph.neighbours(2L).size() + "): " + oneWayGraph.neighbours(2L));
+        // Expected: 1 neighbour  -> [Edge[from=2, to=3]]
+        System.out.println("Node 3 neighbours (" + oneWayGraph.neighbours(3L).size() + "): " + oneWayGraph.neighbours(3L));
+        // Expected: 0 neighbours -> []
 
 
     }
