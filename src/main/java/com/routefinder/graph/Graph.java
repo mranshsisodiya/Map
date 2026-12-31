@@ -38,20 +38,18 @@ public class Graph {
         for(int i=1;i<nodeIds.size();i++){
             long from=nodeIds.get(i-1);
             long to=nodeIds.get(i);
-            addEdge(from,to);
-            if(!way.isOneWay()){
+            if (way.isReversed()) {
                 addEdge(to,from);
+            } else {
+                addEdge(from,to);
+                if(!way.isOneWay()){
+                    addEdge(to,from);
+                }
             }
-        }
-        ways.add(way);
-        /*
-        for(long id:way.nodeIds()){
 
-            getNode(id);
         }
         ways.add(way);
 
-         */
     }
     public int wayCount(){return ways.size();}
     public long oneWayCount(){
@@ -64,7 +62,8 @@ public class Graph {
 
     //edge
     private void addEdge(long from, long to){
-        adjacency.computeIfAbsent(from, k-> new ArrayList<>()).add(new Edge(from, to));
+        double metres = Haversine.metres(getNode(from), getNode(to));
+        adjacency.computeIfAbsent(from, k-> new ArrayList<>()).add(new Edge(from, to,metres));
     }
     public List<Edge> neighbours(long id){
         getNode(id);

@@ -1,5 +1,6 @@
 package com.routefinder;
 import com.routefinder.graph.Graph;
+import com.routefinder.graph.Haversine;
 import com.routefinder.graph.Node;
 import com.routefinder.graph.Way;
 import com.routefinder.osm.OsmData;
@@ -12,7 +13,7 @@ import java.util.Map;
 
 public class Main {
     public static void main(String[] args){
-        
+       
         // 1. Two-way road: Node 1 <-> Node 2 <-> Node 3
         Graph twoWayGraph = new Graph();
         twoWayGraph.addNode(new Node(1L, 0.0, 0.0)); // Adjust if your Node fields differ
@@ -41,6 +42,11 @@ public class Main {
         System.out.println("Node 3 neighbours (" + oneWayGraph.neighbours(3L).size() + "): " + oneWayGraph.neighbours(3L));
         // Expected: 0 neighbours -> []
 
+
+
+        Node a = new Node(1, 0, 0);
+        Node b = new Node(2, 0, 1);
+        System.out.println(Haversine.metres(a, b));   // about 111195
 
     }
 }

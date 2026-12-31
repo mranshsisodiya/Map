@@ -12,11 +12,11 @@ public record Way(long id, List<Long> nodeIds, Map<String, String> tags) {
         tags=Map.copyOf(tags);
     }
     public boolean isOneWay(){
-        /*
-        boolean result=false;
-        if(tags.get("oneway").equals("yes")) result=true;  //if .get gives null then null.equals() throw nullpointerexception
-        return result;
-         */
-        return "yes".equals(tags.get("oneway")); //change it to yes.equals(null) no exception
+        String value=tags.get("oneway");
+        if("no".equals(value)) return false;
+        return "yes".equals(value)|| isReversed()|| "roundabout".equals(tags.get("junction"));
+    }
+    public boolean isReversed() {
+        return "-1".equals(tags.get("oneway"));
     }
 }
