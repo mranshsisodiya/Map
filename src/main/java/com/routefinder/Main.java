@@ -6,14 +6,17 @@ import com.routefinder.graph.Way;
 import com.routefinder.osm.OsmData;
 import com.routefinder.osm.OsmParser;
 import com.routefinder.osm.OsmReader;
+import com.routefinder.routing.QueueEntry;
 
 import java.nio.file.Path;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import java.util.PriorityQueue;
 
 public class Main {
     public static void main(String[] args){
-       
+        /*
         // 1. Two-way road: Node 1 <-> Node 2 <-> Node 3
         Graph twoWayGraph = new Graph();
         twoWayGraph.addNode(new Node(1L, 0.0, 0.0)); // Adjust if your Node fields differ
@@ -47,6 +50,16 @@ public class Main {
         Node a = new Node(1, 0, 0);
         Node b = new Node(2, 0, 1);
         System.out.println(Haversine.metres(a, b));   // about 111195
+
+
+         */
+        PriorityQueue<QueueEntry> queue=new PriorityQueue<>(Comparator.comparingDouble(QueueEntry::distance));
+        queue.add(new QueueEntry(1, 500));
+        queue.add(new QueueEntry(2, 120));
+        queue.add(new QueueEntry(3, 300));
+        while (!queue.isEmpty()) {
+            System.out.println(queue.poll());
+        }
 
     }
 }
